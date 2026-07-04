@@ -1,0 +1,404 @@
+/* --- Global Resets & Variables --- */
+:root {
+    --bg-color: #faf9f6;       /* Editorial off-white */
+    --text-main: #1a1a1a;      /* Deep charcol, better than pure black */
+    --accent: #d4a373;         /* Warm luxury gold/tan for fashion */
+    --spacing-unit: 8px;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+   
+    /* The exact color extracted directly from the logo background circle */
+    --brand-purple: #510068; 
+    --brand-white: #ffffff;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --spacing-unit: 8px;
+
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+/* --- Navigation Core Architecture --- */
+.navbar {
+    background-color: var(--brand-purple);
+    width: 100%;
+    position: sticky; /* Keeps the navigation bar locked at the top while scrolling */
+    top: 0;
+    z-index: 1000; /* Ensures the nav bar stays on top of hero images and grids */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle premium elevation line */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; /* Pushes logo to left, menu links to right */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+}
+
+/* --- Logo Box --- */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    height: 50px; 
+   
+    /* Constrains the round logo gracefully */
+}
+
+.nav-logo img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- Menu Element Links --- */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: calc(var(--spacing-unit) * 4); /* Precise structural separation */
+}
+
+.nav-links a {
+    color: var(--brand-white);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0.85; /* Softened text contrast for a clean UI aesthetic */
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+    padding: 4px 0;
+    position: relative;
+}
+
+/* Premium Visual Craft: Hover Micro-Animations */
+.nav-links a:hover,
+.nav-links a.active {
+    opacity: 1; /* Pops fully bright white when active or hovered */
+}
+
+/* Minimalist elegant underline effect that grows on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--brand-white);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* --- Mobile Optimization adjustments --- */
+@media (max-width: 480px) {
+    .nav-container {
+        padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+    }
+    .nav-links {
+        gap: calc(var(--spacing-unit) * 2.5); /* Compact spacing on small devices */
+    }
+    .nav-links a {
+        font-size: 14px;
+    }
+    .nav-logo {
+        height: 40px; /* Scales down logo slightly on mobile display viewports */
+    }
+}
+
+
+/* --- Modern Minimalist Hero --- */
+.hero {
+    position: relative;
+   display: flex;
+   align-items: center;
+    min-height: 85vh; 
+    background: url('./image/images (2).jpeg') center/cover no-repeat; /* Full-screen hero image with cover scaling */
+    /* Ensures the hero section fills most of the viewport height */
+    /* Zero gap separates text and image blocks entirely */
+     padding: calc(var(--spacing-unit) * 6) calc(var(--spacing-unit) * 3);
+}
+.hero-overlay
+{
+    position: absolute;
+    left:0;
+    top:0;
+     width: 100%;
+    height: 100%;
+    /* Gradient starts dark on the left to shield the text and softens on the right */
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%);
+    z-index: 1;
+}
+.hero-content {
+  position: relative;;
+  z-index:2;
+  max-width: 650px;
+  padding:0;
+}
+
+.hero h1 {
+    font-family: var(--font-heading); /* Playfair Display serif */
+    font-size: 44px;
+    line-height: 1.15;
+    color: #ffffff; /* Crisp white as requested */
+    margin-top: 0;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+.hero p {
+    font-family: var(--font-body); /* Plus Jakarta Sans */
+    font-size: 16px;
+    line-height: 1.6;
+    color: #ffffff; /* Crisp white as requested */
+    opacity: 0.9;   /* Subtle softening for sophisticated hierarchy balance */
+    margin-bottom: calc(var(--spacing-unit) * 5);
+}
+
+.btn-primary {
+    display: inline-block;
+    align-self: flex-start; /* Prevents the button from stretching the whole width */
+    background-color: var(--brand-purple);
+    color: white;
+    text-decoration: none;
+    padding: 16px 32px;
+    font-weight: 500;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+   transform: translateY(-2px); 
+}
+
+
+
+/* --- Responsive Media Queries (Desktop) --- */
+@media (min-width: 768px) {
+    .hero {
+        flex-direction: row;
+        align-items: stretch; /* Stretches blocks to be the exact same height */
+    }
+    
+    /* Forces the text box and the image box to divide the viewport 50/50 */
+    .hero-content, 
+    .hero-image {
+        flex: 1;
+        width: 50%;
+    }
+    
+    .hero-content {
+        /* Adds generous inner breathing space but keeps text perfectly flush on its left border */
+        padding: calc(var(--spacing-unit) * 12);
+    }
+    
+    .hero h1 {
+        font-size: 64px; /* Striking fashion editorial size */
+    }
+    
+    .hero-image img {
+        height: 100%; /* Spans the complete height of the side-by-side flex layout */
+        min-height: 90vh;
+    }
+}
+
+/* --- Section Container Wrapper --- */
+.proof-section {
+    /* Generous top/bottom padding to give the layout an airy, premium fashion feel */
+    padding: calc(var(--spacing-unit) * 10) calc(var(--spacing-unit) * 4);
+    background-color: #ffffff; /* Clean white backdrop to pop the clothing images */
+    width: 100%;
+}
+
+/* --- Section Heading Typography & Centering --- */
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto calc(var(--spacing-unit) * 6) auto; /* Centers the block and drops spacing below it */
+}
+
+.section-header h2 {
+    font-family: var(--font-heading); /* Playfair Display serif */
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    color: var(--text-main);
+}
+
+.section-header p {
+    font-family: var(--font-body); /* Plus Jakarta Sans */
+    font-size: 15px;
+    color: #666; /* Subdued color so the main heading takes visual priority */
+}
+
+
+
+
+/* --- New Product Grid Architecture --- */
+.product-grid {
+    display: grid;
+    /* Default mobile view: 2 images side-by-side so they don't have to scroll forever */
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--spacing-unit) * 2);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.product-image-wrapper {
+    width: 100%;
+    /* Keeps all fashion photos at a consistent aspect ratio (4:5 portrait) */
+    aspect-ratio: 4 / 5; 
+    overflow: hidden;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease; /* Subtle animation for a premium feel */
+}
+
+/* Elegant micro-interaction: Image zooms slightly when hovered */
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.03);
+}
+
+.product-details h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.product-details .price {
+    font-size: 14px;
+    color: #777;
+    font-weight: 600;
+}
+
+/* --- Responsive Media Queries Update --- */
+@media (min-width: 768px) {
+       .section-header h2 {
+        font-size: 40px; /* Scales larger on desktop for strong visual hierarchy */
+    }
+    .proof-section {
+        padding: calc(var(--spacing-unit) * 14) calc(var(--spacing-unit) * 8);
+    }
+    /* Transitions to 4 neat columns exactly as you requested for desktop viewports */
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: calc(var(--spacing-unit) * 3);
+    }
+}
+
+
+/* --- Trust Footer --- */
+.trust-footer {
+    background-color: var(--text-main);
+    color: #e5e5e5;
+    padding: calc(var(--spacing-unit) * 8) calc(var(--spacing-unit) * 4);
+}
+
+.footer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-unit) * 4);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-grid h3 {
+    font-family: var(--font-heading);
+    color: white;
+    margin-bottom: 12px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent);
+}
+
+.social-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: calc(var(--spacing-unit) * 6);
+    padding-top: calc(var(--spacing-unit) * 4);
+    border-top: 1px solid #333;
+    font-size: 14px;
+}
+
+/* --- Responsive Media Queries (Desktop) --- */
+@media (min-width: 768px) {
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        padding: calc(var(--spacing-unit) * 10);
+    }
+    .hero-content, .hero-image {
+        flex: 1;
+    }
+    .hero-image img {
+        height: 600px;
+    }
+    .hero h1 {
+        font-size: 56px;
+    }
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
